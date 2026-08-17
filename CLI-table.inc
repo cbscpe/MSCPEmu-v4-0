@@ -50,7 +50,17 @@ commandlist:
 	.dw	kw_bootrom,	0,		cmd_bootrom
 	.dw	kw_config,	0,		cmd_config
 	.dw	kw_device,	0,		cmd_device
+	.dw	kw_clear,	0,		cmd_clear
 	.dw	kw_eol,		0,		cmd_done
+	.dw	0
+;
+;
+;
+cmd_clear:
+	.dw	kw_log,		0,		cmd_clear010
+	.dw	0
+cmd_clear010:
+	.dw	kw_eol,		askclear,	cmd_done
 	.dw	0
 ;
 ;
@@ -658,6 +668,8 @@ kw_erase:	P_KEYWORD       "ERASE"
 kw_device:	P_KEYWORD	"DEVice"
 kw_primary:	P_KEYWORD	"PRImary"
 kw_secondary:	P_KEYWORD	"SECondary"
+kw_clear:	P_KEYWORD	"CLEAR"
+kw_log:		P_KEYWORD	"LOG"
 
 cmd_sdread:
 	.dw	kw_sdclbn,	0,		cmd_sdread010

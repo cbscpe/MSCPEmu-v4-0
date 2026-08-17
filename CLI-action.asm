@@ -206,6 +206,35 @@ a_dmaaddr:
 
 ;--------------------------------------------------------------------------
 ;
+askclear:
+	call	print
+	.db	CR, LF, "Confirm to clear Log (y/N) ", 0
+	call	serin
+	sts	pprint+0, r24
+	cpi	r24, 'y'
+	breq	askclear010
+	cpi	r24, 'Y'
+	breq	askclear010
+	call	print
+	.db	0x90, CR, LF, "Log not! cleared", CR, LF, 0
+	clc
+	ret
+
+askclear010:
+	ldi	xl, low(log_buffer)
+	ldi	xh, high(log_buffer)
+	sts	log_pointer+0, xl
+	sts	log_pointer+1, xh
+	ldi	r24, low(log_size)
+	ldi	r25, high(log_size)
+askclear020:
+	st	X+, zero
+	sbiw	r25:r24, 1
+	brne	askclear020
+	call	print
+	.db	0x90, CR, LF, "Log cleared!", CR, LF, 0
+	clc
+	ret
 	
 ;--------------------------------------------------------------------------
 ;

@@ -457,7 +457,7 @@ disunused:
 
 disvar7:
 	sbrc	r17, 7		;
-	rjmp	disfloat	; 17xxxx are floating point numberes
+	rjmp	disfloat	; 17xxxx are floating point instructions
 	mov	zl, r17
 	lsr	zl
 	andi	zl, 0x07
