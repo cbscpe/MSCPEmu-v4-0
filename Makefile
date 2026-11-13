@@ -17,8 +17,8 @@ main : mscpw
 #
 mscp :
 	avrasm2 -fI -o main.hex  -m main.map  -l main.lss  -S main.tmp  -W+ie \
+	 -I ../inc \
 	 -I ../include  \
-	 -I ../avrinclude \
 	 -i AVR128DB48def.inc \
 	 -d main.obj  \
 	 -e main.eep \
@@ -30,7 +30,7 @@ mscp :
 #
 mscpw :
 	MVK_CONFIG_LOG_LEVEL=0 wine ~/windows.exe/avrasm2.exe -fI -o main.hex  -m main.map  -l main.lss  -S main.tmp  -W+ie \
-	 -I ../avrasminclude \
+	 -I ../inc \
 	 -I ../include  \
 	 -i AVR128DB48def.inc \
 	 -d main.obj  \
@@ -44,7 +44,7 @@ mscpw :
 rlv :
 	avrasm2 -fI -o main.hex  -m main.map  -l main.lss  -S main.tmp  -W+ie \
 	 -I ../include  \
-	 -I ../avrinclude \
+	 -I ../inc \
 	 -i AVR128DB48def.inc \
 	 -d main.obj  \
 	 -e main.eep \
@@ -57,7 +57,7 @@ rlv :
 #
 rlvw :
 	MVK_CONFIG_LOG_LEVEL=0 wine ~/windows.exe/avrasm2.exe -fI -o main.hex  -m main.map  -l main.lss  -S main.tmp  -W+ie \
-	 -I ../avrasminclude \
+	 -I ../inc \
 	 -I ../include  \
 	 -i AVR128DB48def.inc \
 	 -d main.obj  \

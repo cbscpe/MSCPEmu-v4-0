@@ -6,8 +6,8 @@
 ;
 ;	CPU Clock - We are using the built-on high frequency oscillator
 ;
-.equ CLKCTRL_FREQSEL_28M_gc = (0x0a<<2)  ; 28 MHz system clock	-> ok
-.equ CLKCTRL_FREQSEL_32M_gc = (0x0b<<2)  ; 32 MHz system clock	-> ok
+.equ CLKCTRL_FRQSEL_28M_gc = (0x0a<<2)  ; 28 MHz system clock	-> ok
+.equ CLKCTRL_FRQSEL_32M_gc = (0x0b<<2)  ; 32 MHz system clock	-> ok
 ;
 ;	Note: Using the AVR128DB48 with Adapter-B on the Q-Bus Version
 ;	shows some issues when running with 32MHz, it's not clear why
@@ -15,7 +15,7 @@
 ;	reliable. For the moment we will leave it at 24MHz which is
 ;	still fast enough.
 ;
-.equ	F_CLK	=	CLKCTRL_FREQSEL_24M_gc
+.equ	F_CLK	=	CLKCTRL_FRQSEL_24M_gc
 .equ	F_CPU	=	24000000
 ;
 ;	Baud Rate Generator with fractional baud-rate generator
